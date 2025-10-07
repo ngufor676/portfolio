@@ -204,6 +204,7 @@ const App: React.FC = () => {
                             {/* Main Image */}
                             <img 
                                 src={currentImageUrl} 
+                                loading='lazy'
                                 alt={currentProject.images[currentImageIndex]?.caption || currentProject.name}
                                 // IMPORTANT: Use h-full to fill the fixed container height (h-96/sm:h-[500px])
                                 // Changed duration to 700ms for a smoother fade

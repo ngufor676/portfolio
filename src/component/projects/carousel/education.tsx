@@ -197,6 +197,7 @@ const App: React.FC = () => {
                             {/* Main Image */}
                             <img 
                                 src={currentImageUrl} 
+                                loading='lazy'
                                 alt={currentProject.images[currentImageIndex]?.caption || currentProject.name}
                                 // Adjusted to 'object-cover' for better visual filling, but set to 'object-contain' 
                                 // to respect aspect ratio and prevent cropping on placehold.co images.
