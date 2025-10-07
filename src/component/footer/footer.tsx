@@ -8,28 +8,25 @@ import { Copyright } from 'lucide-react';
 const Footer: React.FC = () => {
     
     // Navigation items (reused from the header)
-    const navItems = [
-        { name: "Home", href: "#home" },
-        { name: "Project", href: "#project" },
-        { name: "Skills", href: "#skills" },
-        { name: "Education", href: "#education" },
-        { name: "Contact", href: "#contact" },
-    ];
+    // const navItems = [
+    //     { name: "Home", href: "#home" },
+    //     { name: "Project", href: "#project" },
+    //     { name: "Skills", href: "#skills" },
+    //     { name: "Education", href: "#education" },
+    //     { name: "Contact", href: "#contact" },
+    // ];
 
     return (
         // The Footer with purple shadow and border on top
-        <footer className="w-full shadow-xl shadow-purple-700/50 border-t-4 border-purple-800 rounded-t-lg mt-1 py-6 md:py-8">
+        <footer className="w-full shadow-xl shadow-purple-700/50  rounded-t-lg mt-1 py-6 md:py-8">
             
-            {/* Footer Container */}
-            <div className='container mx-auto flex flex-col md:flex-row items-center justify-between p-4'>
+            {/* <div className='container mx-auto flex flex-col md:flex-row items-center justify-between p-4'>
                 
-                {/* Logo/Title */}
                 <div className='text-2xl font-extrabold text-purple-800 tracking-wider mb-4 md:mb-0'>
                     NGUFOR DIVINE
                 </div>
 
-                {/* Navigation Links List (Always visible, responsive wrapping) */}
-                <ul className="flex flex-wrap justify-center md:justify-end space-x-0 sm:space-x-8 space-y-2 sm:space-y-0 max-w-2xl">
+             <ul className="flex flex-wrap justify-center md:justify-end space-x-0 sm:space-x-8 space-y-2 sm:space-y-0 max-w-2xl">
                     {navItems.map((item) => (
                         <li key={item.name} className='w-1/2 sm:w-auto text-center'>
                             <a 
@@ -43,10 +40,9 @@ const Footer: React.FC = () => {
                             </a>
                         </li>
                     ))}
-                </ul>
-            </div>
+                </ul> 
+            </div> */}
 
-            {/* Copyright Section */}
             <div className="container mx-auto mt-6 pt-4 border-t border-purple-200 text-center">
                 <p className="text-sm text-gray-600 flex items-center justify-center">
                     <Copyright size={14} className="mr-1 text-purple-600" />
