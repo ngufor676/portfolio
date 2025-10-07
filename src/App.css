@@ -1,0 +1,7 @@
+/* src/index.css */
+
+@import "tailwindcss";
+
+#home{
+  font-family: 'Times New Roman', Times, serif;
+}

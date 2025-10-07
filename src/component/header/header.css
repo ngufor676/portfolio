@@ -1,0 +1,8 @@
+/* src/index.css */
+@import "tailwindcss";
+
+
+.nav-items{
+    font-size: calc(1rem + 0.5vw);
+    font-family: 'Times New Roman', Times, serif;
+}
