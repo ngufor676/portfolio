@@ -9,7 +9,6 @@ import { motion } from 'framer-motion';
 import React, { useState, useEffect } from 'react';
 import './App.css'
 import Footer from './component/footer/footer';
-import { Analytics } from "@vercel/analytics/next"
 
 type TypingTextProps = {
     text: string;
@@ -80,7 +79,7 @@ function App() {
             {/* Fix: Directly embed Header without a wrapper div. 
                 The sticky class is already applied inside the Header component. */}
             <Header />
-            
+            <Analytics />
             {/* Added py-16 for consistent section spacing */}
             <section id="home" className="py-16"> 
                 <div className="container mx-auto px-4 sm:px-8 text-gray-700 ">
