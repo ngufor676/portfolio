@@ -9,6 +9,7 @@ import { motion } from 'framer-motion';
 import React, { useState, useEffect } from 'react';
 import './App.css'
 import Footer from './component/footer/footer';
+import { Analytics } from "@vercel/analytics/next"
 
 type TypingTextProps = {
     text: string;

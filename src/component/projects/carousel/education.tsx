@@ -38,7 +38,7 @@ const EDUCATIONAL_DATA: IEducationEntry[] = [
             "Collaborating effectively in large-scale team software development environments."
         ],
         solutions: [
-            "Successfully completed over 20 programming projects in languages like Java, Python, and JavaScript.",
+            "Successfully completed over programming projects in languages like Java, Python, and JavaScript.",
             "Developed strong skills in **System Analysis and Design**, translating user requirements into technical specifications.",
             "Gained proficiency in using version control systems (Git) and Agile development methodologies.",
             "Completed the degree with a high academic standing, reflecting strong technical comprehension."
