@@ -93,7 +93,7 @@ function App() {
                                     className='relative w-full max-w-sm h-auto rounded-2xl border-2 border-[#7f1d1d50] shadow-2xl object-cover grayscale hover:grayscale-0 transition-all duration-700'
                                 />
                                 <div className="absolute bottom-4 left-4 bg-[#020617] px-4 py-2 border border-[#7f1d1d] text-xs font-bold tracking-widest text-[#7f1d1d] uppercase">
-                                    Software Engineer
+                                    Laravel Developer | Software Engineer
                                 </div>
                             </motion.div>
                         </div>
@@ -119,7 +119,7 @@ function App() {
                                 <div className="flex flex-wrap justify-center md:justify-start gap-4 mb-8 text-sm font-bold tracking-widest uppercase">
                                     <span className="text-[#7f1d1d]">&lt;Laravel /&gt;</span>
                                     <span className="text-[#f8fafc] opacity-50">|</span>
-                                    <span className="text-[#7f1d1d]">&lt;React /&gt;</span>
+                                    <span className="text-[#7f1d1d]">&lt;NextJs /&gt;</span>
                                     <span className="text-[#f8fafc] opacity-50">|</span>
                                     <span className="text-[#7f1d1d]">&lt;Node.js /&gt;</span>
                                 </div>

@@ -128,7 +128,7 @@ const App: React.FC = () => {
                         <div className="mt-16 flex items-center justify-between pt-6 border-t border-[#7f1d1d10]">
                             <div className="flex gap-4">
                                 <button onClick={prev} className="px-4 py-2 border border-[#7f1d1d30] text-[#7f1d1d] hover:bg-[#7f1d1d] hover:text-[#f8fafc] transition-all">
-                                    <ChevronDown className="rotate-90" size={16} />
+                                    <ChevronUp className="rotate-90" size={16} />
                                 </button>
                                 <button onClick={next} className="px-4 py-2 border border-[#7f1d1d30] text-[#7f1d1d] hover:bg-[#7f1d1d] hover:text-[#f8fafc] transition-all">
                                     <ChevronDown className="-rotate-90" size={16} />

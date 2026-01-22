@@ -20,6 +20,7 @@ interface IProject {
     solutions: string[];
     concepts_used: string[];
     tools_used: string[];
+    link: string;
     images: {
         url: string;
         caption: string;
@@ -37,7 +38,8 @@ const PROJECTS_DATA: IProject[] = [
         solutions: ["SSR with Next.js", "MongoDB aggregation", "Mapbox integration"],
         concepts_used: ["SSR", "Indexing", "Geomapping", "PWA"],
         tools_used: ["Next.js", "Node.js", "MongoDB", "Tailwind"],
-        images: [{ url: "https://placehold.co/800x600/020617/f8fafc?text=DOQUS+PORTAL", caption: "System Dashboard" }]
+        link: "https://doqus237.vercel.app",
+        images: [{ url: "", caption: "System Dashboard" }]
     },
     {
         id: "sfcc-002",
@@ -49,7 +51,8 @@ const PROJECTS_DATA: IProject[] = [
         solutions: ["Custom Cartridges", "OCAPI integration", "SFRA architecture"],
         concepts_used: ["B2C Architecture", "Cartridge Design", "E-commerce scaling"],
         tools_used: ["SFCC", "SFRA", "ISML", "JavaScript"],
-        images: [{ url: "https://placehold.co/800x600/7f1d1d/f8fafc?text=SFCC+CORE", caption: "Storefront Architecture" }]
+        link: "#",
+        images: [{ url: "/img/sfcc1.png", caption: "Storefront Architecture" }]
     },
     {
         id: "2nshop-003",
@@ -61,7 +64,8 @@ const PROJECTS_DATA: IProject[] = [
         solutions: ["Advanced MySQL Indexing", "Laravel Permissions", "Headless API"],
         concepts_used: ["MVC", "RBAC", "DB Design", "RESTful API"],
         tools_used: ["Laravel", "PHP", "MySQL", "Git"],
-        images: [{ url: "https://placehold.co/800x600/020617/7f1d1d?text=LARAVEL+ENGINE", caption: "Platform Backend" }]
+        link: "https://shop.2ncorporate.com",
+        images: [{ url: "/img/shop2.png", caption: "Platform Backend" }]
     }
 ];
 
@@ -94,7 +98,11 @@ const App: React.FC = () => {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#020617] to-transparent"></div>
                         <div className="absolute bottom-6 left-6 right-6">
-                            <h3 className="text-2xl font-black text-[#f8fafc] mb-1">{currentProject.name}</h3>
+                            <h3 className="text-2xl font-black text-[#f8fafc] mb-1">
+                                <a href={currentProject.link} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                                    {currentProject.name}
+                                </a>
+                            </h3>
                             <p className="text-[#7f1d1d] text-xs font-bold tracking-widest uppercase">{currentProject.desc1}</p>
                         </div>
                     </div>

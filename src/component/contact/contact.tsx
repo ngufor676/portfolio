@@ -158,7 +158,7 @@ const App: React.FC = () => {
                                 <InputField label="Identification" name="name" type="text" required value={formData.name} onChange={handleChange} />
                                 <InputField label="Protocol_Address" name="email" type="email" required value={formData.email} onChange={handleChange} />
                             </div>
-                            <InputField label="Contact_Node" name="phone" type="tel" value={formData.phone} onChange={handleChange} />
+                            <InputField label="Contact_Node" name="phone" type="phone" value={formData.phone} onChange={handleChange} />
                             <InputField label="Packet_Data" name="message" type="text" isTextArea required value={formData.message} onChange={handleChange} />
 
                             <button

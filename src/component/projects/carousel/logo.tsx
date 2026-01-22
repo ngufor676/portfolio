@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 // FIX: Changed LucideReact icon import to Atom, which is the correct component name for a technology-related icon.
 import { Leaf, Database, Atom, HardHat, Bolt, Server, Code, CodeXml, Palette } from 'lucide-react';
 
