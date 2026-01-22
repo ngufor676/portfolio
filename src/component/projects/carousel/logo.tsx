@@ -8,53 +8,23 @@ import { Leaf, Database, Atom, HardHat, Bolt, Server, Code, CodeXml, Palette } f
 
 // Define the core technology logos, colors, and a Lucide icon for each
 const LOGO_DATA = [
-    { name: "Laravel", icon: Leaf, color: "text-red-600", bg: "bg-red-50" },
-    { name: "MySQL", icon: Database, color: "text-blue-500", bg: "bg-blue-50" },
-    // Using Atom icon for React
-    { name: "React", icon: Atom, color: "text-cyan-400", bg: "bg-cyan-50" },
-    { name: "Node.js", icon: Bolt, color: "text-green-600", bg: "bg-green-50" },
-    { name: "Next.js", icon: Server, color: "text-black dark:text-white", bg: "bg-gray-200 dark:bg-gray-700" },
-    { name: "REST API", icon: HardHat, color: "text-purple-500", bg: "bg-purple-50" },
-    { name: "HTML", icon: CodeXml, color: "text-orange-500", bg: "bg-orange-50" },
-    { name: "JS", icon: Code, color: "text-yellow-500", bg: "bg-yellow-50" },
-    { name: "CSS", icon: Palette, color: "text-blue-600", bg: "bg-blue-50" },
+    { name: "Laravel", icon: Leaf },
+    { name: "MySQL", icon: Database },
+    { name: "React", icon: Atom },
+    { name: "Node.js", icon: Bolt },
+    { name: "Next.js", icon: Server },
+    { name: "REST API", icon: HardHat },
+    { name: "HTML", icon: CodeXml },
+    { name: "JS", icon: Code },
+    { name: "CSS", icon: Palette },
 ];
 
-// List of custom animation classes for randomized application
-const ANIMATION_CLASSES = [
-    'animate-bounce-1',
-    'animate-pulse-1',
-    'animate-rotate-1',
-];
-
-// ====================================================================
-// 2. HELPER COMPONENTS
-// ====================================================================
-
-interface LogoItemProps {
-    logo: typeof LOGO_DATA[number];
-    animationClass: string;
-}
-
-/**
- * Renders a single logo item with randomized animation applied.
- */
-const LogoItem: React.FC<LogoItemProps> = React.memo(({ logo, animationClass }) => {
+const LogoItem: React.FC<{ logo: typeof LOGO_DATA[number] }> = React.memo(({ logo }) => {
     const Icon = logo.icon;
-
-    // Apply a random delay to the subtle animation for a more dynamic look
-    const randomDelay = useMemo(() => {
-        // Generates a delay between 0s and 3s (e.g., 'animation-delay: 1.2s')
-        return Math.random() * 3;
-    }, []);
-
     return (
-        <div 
-            className={`flex items-center justify-center p-4 m-4 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 w-48 flex-shrink-0 ${logo.bg} dark:bg-gray-800 ${animationClass}`}
-            style={{ animationDelay: `${randomDelay}s` }}
-        >
-            <Icon className={`w-8 h-8 mr-3 ${logo.color}`} />
-            <span className={`text-lg font-semibold text-gray-800 dark:text-gray-200 whitespace-nowrap`}>
+        <div className="flex items-center gap-3 px-8 py-4 bg-[#020617] border border-[#7f1d1d20] group hover:border-[#7f1d1d50] transition-all duration-300">
+            <Icon className="w-5 h-5 text-[#7f1d1d] opacity-60 group-hover:opacity-100 transition-opacity" />
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#94a3b8] group-hover:text-[#f8fafc] transition-colors">
                 {logo.name}
             </span>
         </div>
@@ -62,114 +32,44 @@ const LogoItem: React.FC<LogoItemProps> = React.memo(({ logo, animationClass }) 
 });
 LogoItem.displayName = 'LogoItem';
 
-// ====================================================================
-// 3. MAIN MARQUEE COMPONENT
-// ====================================================================
-
 const LogoMarquee: React.FC = () => {
-    // Generate two copies of the logos, with a randomly selected animation class for each
-    const logosWithAnimations = useMemo(() => {
-        const fullList = [];
-        const originalLogos = LOGO_DATA.map((logo, index) => ({
-            ...logo,
-            // Randomly pick an animation class
-            animationClass: ANIMATION_CLASSES[Math.floor(Math.random() * ANIMATION_CLASSES.length)],
-            key: `logo-orig-${index}`,
-        }));
-
-        // Duplicate the list (logos, logos) for seamless infinite scrolling
-        fullList.push(...originalLogos);
-        fullList.push(...originalLogos.map((logo, index) => ({
-            ...logo,
-            key: `logo-dup-${index}`,
-        })));
-
-        return fullList;
-    }, []);
-
+    const doubledLogos = [...LOGO_DATA, ...LOGO_DATA, ...LOGO_DATA];
 
     return (
-        // The outer div hides the overflow
-        <div className="overflow-hidden w-full py-8 bg-gray-100 dark:bg-gray-900 border-y border-gray-300 dark:border-gray-700">
-            {/* Custom CSS for Marquee and subtle individual animations */}
+        <div className="overflow-hidden w-full py-12 relative">
             <style>{`
-                /* 1. Marquee Scroll Keyframes (from right to left) */
                 @keyframes marquee-scroll {
                     0% { transform: translateX(0); }
-                    100% { transform: translateX(-50%); } /* Translate by 50% since we duplicated the content */
+                    100% { transform: translateX(-33.33%); }
                 }
-
-                /* 2. Individual Random Animation Keyframes */
-                /* Bounce: Subtle vertical lift */
-                @keyframes bounce-1 {
-                    0%, 100% { transform: translateY(0); }
-                    50% { transform: translateY(-3px); }
+                .animate-marquee {
+                    animation: marquee-scroll 30s linear infinite;
                 }
-                /* Pulse: Subtle shadow change */
-                @keyframes pulse-1 {
-                    0%, 100% { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); }
-                    50% { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); }
-                }
-                /* Rotate: Subtle rotation */
-                @keyframes rotate-1 {
-                    0%, 100% { transform: rotate(0deg); }
-                    50% { transform: rotate(0.5deg); }
-                }
-
-                /* Animation Application */
-                .animate-scroll {
-                    animation: marquee-scroll 60s linear infinite;
-                    will-change: transform;
-                }
-                .animate-bounce-1 {
-                    animation: bounce-1 4s ease-in-out infinite alternate;
-                }
-                .animate-pulse-1 {
-                    animation: pulse-1 5s ease-in-out infinite alternate;
-                }
-                .animate-rotate-1 {
-                    animation: rotate-1 6s ease-in-out infinite alternate;
+                .animate-marquee:hover {
+                    animation-play-state: paused;
                 }
             `}</style>
 
-            {/* The inner container applies the scroll animation */}
-            <div className="flex animate-scroll w-[200%]">
-                {logosWithAnimations.map((logo) => (
-                    <LogoItem 
-                        key={logo.key} 
-                        logo={logo} 
-                        animationClass={logo.animationClass} 
-                    />
+            <div className="flex animate-marquee w-fit gap-8 px-4">
+                {doubledLogos.map((logo, idx) => (
+                    <LogoItem key={`${logo.name}-${idx}`} logo={logo} />
                 ))}
             </div>
+
+            {/* Gradient Fades */}
+            <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#020617] to-transparent z-10"></div>
+            <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#020617] to-transparent z-10"></div>
         </div>
     );
 };
 
-// ====================================================================
-// 4. APP WRAPPER
-// ====================================================================
-
 const App: React.FC = () => {
     return (
-        <div className="flex flex-col justify-center items-center p-4 dark:bg-gray-900 font-sans">
-            {/* <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-                Infinitely Scrolling Tech Stack
-            </h1>
-            <p className="text-gray-600 dark:text-gray-400 mb-12 text-center max-w-xl">
-                Watch the logos glide by, each with a subtle, random animation for a dynamic effect.
-            </p>
-             */}
-            {/* The Marquee Component */}
+        <div className="w-full bg-[#020617]">
             <LogoMarquee />
-
-            <div className="mt-12 text-center">
-                {/* <p className="text-sm text-gray-500 dark:text-gray-600">
-                    This component uses custom CSS keyframes within React for both the infinite horizontal scroll and the randomized, subtle individual animations.
-                </p> */}
-            </div>
         </div>
     );
 }
 
 export default App;
+

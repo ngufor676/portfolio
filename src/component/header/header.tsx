@@ -4,7 +4,6 @@ import { Menu, X } from 'lucide-react';
 
 // The Header component handles navigation and responsiveness
 export default function Header() {
-    // State to manage the visibility of the mobile menu dropdown
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     const navItems = [
@@ -16,54 +15,52 @@ export default function Header() {
     ];
 
     return (
-        // Key Fix: Added bg-white for visibility when sticky and ensured sticky top-0 z-50
-        <header className="w-full bg-[#111827] shadow-xl shadow-purple-700/50 border-b-4 border-purple-800 rounded-b-lg sticky top-0 z-50">
-            
-            {/* Navigation Container */}
-            <nav className='container mx-auto flex items-center justify-between p-4'>
-                
-                {/* Logo/Title Placeholder */}
-                <div className='text-2xl font-extrabold text-purple-800 tracking-wider'>
-                    NGUFOR DIVINE
+        <header className="w-full bg-[#020617]/80 backdrop-blur-md border-b border-[#7f1d1d30] sticky top-0 z-50">
+            <nav className='container mx-auto flex items-center justify-between p-4 px-6 md:px-8'>
+
+                <div className='text-xl font-black text-[#f8fafc] tracking-tighter flex items-center gap-2'>
+                    <span className="text-[#7f1d1d]">PRECIOUS</span>.DEV
                 </div>
 
-                {/* Mobile Menu Button (Hamburger) */}
                 <button
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
-                    className='md:hidden p-2 rounded-lg text-purple-600 hover:bg-purple-100 transition duration-150 z-50'
+                    className='md:hidden p-2 text-[#f8fafc] hover:text-[#7f1d1d] transition-colors z-50'
                     aria-label="Toggle navigation menu"
                 >
                     {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
                 </button>
 
-                {/* Navigation Links List */}
                 <ul className={`
                     absolute md:static 
-                    ${isMenuOpen ? 'block' : 'hidden'} 
-                    md:flex md:flex-row 
-                    top-[76px] right-0 
+                    ${isMenuOpen ? 'flex' : 'hidden md:flex'} 
+                    top-0 left-0 h-screen md:h-auto 
                     w-full md:w-auto 
-                    bg-white md:bg-transparent 
-                    flex flex-col md:flex-row 
-                    space-y-4 md:space-y-0 md:space-x-8
-                    p-6 md:p-0 
-                    shadow-xl md:shadow-none 
-                    z-40 rounded-b-lg border-b md:border-b-0 border-purple-200
+                    bg-[#020617] md:bg-transparent 
+                    flex-col md:flex-row 
+                    items-center justify-center md:justify-end
+                    gap-8 md:gap-10
+                    z-40 transition-all duration-300
                 `}>
                     {navItems.map((item) => (
-                        <li key={item.name} className='md:ml-0'>
-                            <a 
-                                href={item.href} 
-                                className="text-lg font-semibold block 
-                                           text-purple-600 hover:text-purple-900 
-                                           transition duration-150 
-                                           p-2 rounded-md hover:bg-purple-50 md:hover:bg-transparent"
-                                onClick={() => setIsMenuOpen(false)} // Close menu on click for better mobile UX
+                        <li key={item.name}>
+                            <a
+                                href={item.href}
+                                className="text-sm font-bold uppercase tracking-widest
+                                           text-[#94a3b8] hover:text-[#f8fafc]
+                                           transition duration-300 relative group"
+                                onClick={() => setIsMenuOpen(false)}
                             >
+                                <span className="text-[#7f1d1d] opacity-0 group-hover:opacity-100 mr-1 transition-opacity">[</span>
                                 {item.name}
+                                <span className="text-[#7f1d1d] opacity-0 group-hover:opacity-100 ml-1 transition-opacity">]</span>
                             </a>
                         </li>
                     ))}
+                    <li className="md:hidden">
+                        <a href="#contact" onClick={() => setIsMenuOpen(false)} className="px-8 py-3 bg-[#7f1d1d] text-white font-bold uppercase tracking-widest text-xs">
+                            Contact
+                        </a>
+                    </li>
                 </ul>
             </nav>
         </header>

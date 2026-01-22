@@ -4,7 +4,7 @@ import Carousel from './component/projects/carousel/carousel';
 import Logo from './component/projects/carousel/logo';
 import Contact from './component/contact/contact';
 import Education from './component/projects/carousel/education';
-import { Github, Linkedin, Mail,PhoneCall } from 'lucide-react';
+import { Github, Linkedin, Mail, PhoneCall } from 'lucide-react';
 import { motion } from 'framer-motion';
 import React, { useState, useEffect } from 'react';
 import './App.css'
@@ -20,8 +20,7 @@ type TypingTextProps = {
 const TypingText: React.FC<TypingTextProps> = ({ text, speed = 75, className }) => {
     const [displayedText, setDisplayedText] = useState('');
     const [cursorVisible, setCursorVisible] = useState(true);
-    
-    // Typing Logic
+
     useEffect(() => {
         let currentText = '';
         let index = 0;
@@ -31,41 +30,33 @@ const TypingText: React.FC<TypingTextProps> = ({ text, speed = 75, className }) 
                 setDisplayedText(currentText);
                 index++;
             } else {
-                // Stop typing once complete
                 clearInterval(intervalId);
             }
         }, speed);
-
         return () => clearInterval(intervalId);
     }, [text, speed]);
 
-    // Cursor Blink Logic
     useEffect(() => {
         const cursorInterval = setInterval(() => {
             setCursorVisible(prev => !prev);
-        }, 500); // Blink every 500ms
-        
-        // Stop blinking once text is complete
+        }, 500);
         if (displayedText.length === text.length) {
-             clearInterval(cursorInterval);
-             setCursorVisible(false); // Hide cursor once typing is done
+            clearInterval(cursorInterval);
+            setCursorVisible(false);
         }
-        
         return () => clearInterval(cursorInterval);
     }, [displayedText, text.length]);
 
-
     return (
         <h1 className={className}>
+            <span className="text-[#7f1d1d] opacity-70">{"$ "}</span>
             {displayedText}
-            {/* The blinking cursor effect */}
             {displayedText.length < text.length && (
-                // Tailwind classes for cursor: inline-block, width, height, margin, color, and conditional opacity
-                 <span 
-                     className={`inline-block w-1 h-8 ml-1 bg-purple-800 ${cursorVisible ? 'opacity-100' : 'opacity-0'} transition-opacity duration-500`}
-                 >
-                     &nbsp;
-                 </span>
+                <span
+                    className={`inline-block w-2 h-8 ml-1 bg-[#7f1d1d] ${cursorVisible ? 'opacity-100' : 'opacity-0'} transition-opacity duration-200`}
+                >
+                    &nbsp;
+                </span>
             )}
         </h1>
     );
@@ -75,98 +66,135 @@ const TypingText: React.FC<TypingTextProps> = ({ text, speed = 75, className }) 
 function App() {
 
     return (
-        // The main container ensures min-h-screen for overall scrollability
-        <div className="min-h-screen w-full"> 
-            {/* Fix: Directly embed Header without a wrapper div. 
-                The sticky class is already applied inside the Header component. */}
+        <div className="min-h-screen w-full bg-[#020617] text-[#f8fafc]">
             <Header />
             <Analytics />
-            {/* Added py-16 for consistent section spacing */}
-            <section id="home" className="py-16"> 
-                <div className="container mx-auto px-4 sm:px-8 text-gray-700 ">
-                    {/* The layout is flex-col (vertical stack) on mobile and flex-row (horizontal) on desktop (md:) */}
-                    <div className="flex flex-col md:flex-row items-center md:items-start space-y-10 md:space-y-0 md:space-x-16">
-                        
-                        {/* Image Section (w-full on mobile, md:w-1/3 on desktop) */}
-                        <div className="w-full md:w-1/3 flex justify-center">
+
+            <section id="home" className="py-20 md:py-32 relative overflow-hidden">
+                {/* Background Accent */}
+                <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#7f1d1d10] to-transparent pointer-events-none" />
+
+                <div className="container mx-auto px-4 sm:px-8">
+                    <div className="flex flex-col md:flex-row items-center gap-12 lg:gap-20">
+
+                        {/* Image Section */}
+                        <div className="w-full md:w-2/5 flex justify-center">
                             <motion.div
-                                initial={{ opacity: 0, y: 50 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 1.5}} // Reduced duration for faster load
-                                className="w-full flex justify-center"
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                transition={{ duration: 1 }}
+                                className="relative group"
                             >
-                                <img 
+                                <div className="absolute -inset-1 bg-[#7f1d1d] rounded-3xl opacity-25 group-hover:opacity-50 transition duration-500 blur-sm"></div>
+                                <img
                                     src="/photo.jpg"
                                     loading='lazy'
-                                    alt="Ngufor precious" 
-                                    // Applied responsive size: max-w-xs on mobile, w-64 for md, rounded-full on larger screens
-                                    className='w-full max-w-xs md:w-80 h-auto rounded-3xl shadow-2xl object-cover' 
+                                    alt="Ngufor Precious"
+                                    className='relative w-full max-w-sm h-auto rounded-2xl border-2 border-[#7f1d1d50] shadow-2xl object-cover grayscale hover:grayscale-0 transition-all duration-700'
                                 />
+                                <div className="absolute bottom-4 left-4 bg-[#020617] px-4 py-2 border border-[#7f1d1d] text-xs font-bold tracking-widest text-[#7f1d1d] uppercase">
+                                    Software Engineer
+                                </div>
                             </motion.div>
                         </div>
-                        
-                        {/* Text/Content Section (w-full on mobile, md:w-2/3 on desktop) */}
-                        <div className="w-full md:w-2/3 text-center md:text-left">
-                            <TypingText 
-                                text="NGUFOR PRECIOUS DIVINE" 
-                                speed={70} 
-                                // Added responsive font sizes: text-3xl on mobile, text-5xl on medium screens
-                                className='text-3xl sm:text-4xl md:text-5xl font-extrabold text-purple-800 tracking-tight mb-4' 
+
+                        {/* Text/Content Section */}
+                        <div className="w-full md:w-3/5 text-center md:text-left">
+                            <div className="mb-6 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7f1d1d15] border border-[#7f1d1d30]">
+                                <span className="w-2 h-2 rounded-full bg-[#7f1d1d] animate-pulse"></span>
+                                <span className="text-xs font-bold text-[#7f1d1d] tracking-widest uppercase">System Online</span>
+                            </div>
+
+                            <TypingText
+                                text="NGUFOR PRECIOUS DIVINE"
+                                speed={70}
+                                className='text-4xl sm:text-5xl lg:text-6xl font-black text-[#f8fafc] tracking-tighter mb-6 leading-tight'
                             />
+
                             <motion.div
-                                initial={{ opacity: 0, y: 50 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 1}} // Reduced duration for faster load
+                                initial={{ opacity: 0, x: -20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.8, delay: 1 }}
                             >
-                                <p className="text-xl text-gray-600 mb-6 font-medium">
-                                    Web Developer | Laravel, React, Node.js
-                                </p>
-                                <p className="text-gray-500 max-w-3xl mx-auto md:mx-0 leading-relaxed mb-8">
-                                    The digital landscape is constantly bringing new possibilities, 
-                                    yet navigating its complexities can often be time-consuming and challenging. 
-                                    That's where I step in. I offer services in building, maintaining, and architecting
-                                    using various tools and technologies to build
-                                    digital solutions that empower you to thrive and grow in this modern era of technology.
-                                </p>
-                                {/* Social Links Container: Centered on mobile, left-aligned on desktop */}
-                                <div className='flex justify-center md:justify-start gap-6 mb-8'>
-                                    {/* Added hover effects for interaction */}
-                                    <a href="mailto:cwill3072@gmail.com" className='text-red-600 hover:text-red-800 transition-colors'><Mail size={30}/></a>
-                                    <a href="https://linkedin.com/in/ngufor-precious-divine-ngu-6b99b3254/" className='text-blue-600 hover:text-blue-800 transition-colors'><Linkedin size={30}/></a>
-                                    <a href="https://github.com/ngufor237/doqus237" className='text-gray-800 hover:text-gray-900 transition-colors'><Github size={30}/></a>
-                                    <a href="https://wa.me/237676573436" className='text-green-600 hover:text-green-800 transition-colors'><PhoneCall size={30}/></a>
+                                <div className="flex flex-wrap justify-center md:justify-start gap-4 mb-8 text-sm font-bold tracking-widest uppercase">
+                                    <span className="text-[#7f1d1d]">&lt;Laravel /&gt;</span>
+                                    <span className="text-[#f8fafc] opacity-50">|</span>
+                                    <span className="text-[#7f1d1d]">&lt;React /&gt;</span>
+                                    <span className="text-[#f8fafc] opacity-50">|</span>
+                                    <span className="text-[#7f1d1d]">&lt;Node.js /&gt;</span>
                                 </div>
-                                {/* CTA Button */}
-                                <a href="#contact" className="mt-4 inline-block px-8 py-3 bg-purple-600 text-white font-bold rounded-full shadow-lg hover:bg-purple-700 transition duration-300 transform hover:scale-105">
-                                    Get In Touch
-                                </a>
+
+                                <p className="text-lg text-[#94a3b8] max-w-2xl mx-auto md:mx-0 leading-relaxed mb-10 border-l-2 border-[#7f1d1d] pl-6 italic">
+                                    "Architecture is not just about building; it's about creating digital ecosystems that scale. I bridge the gap between complex logic and seamless user experiences."
+                                </p>
+
+                                <div className='flex justify-center md:justify-start gap-8 mb-12'>
+                                    <a href="mailto:cwill3072@gmail.com" className='text-[#94a3b8] hover:text-[#7f1d1d] transition-colors scale-110 hover:scale-125 duration-300'><Mail size={24} /></a>
+                                    <a href="https://linkedin.com/in/ngufor-precious-divine-ngu-6b99b3254/" className='text-[#94a3b8] hover:text-[#7f1d1d] transition-colors scale-110 hover:scale-125 duration-300'><Linkedin size={24} /></a>
+                                    <a href="https://github.com/ngufor237/doqus237" className='text-[#94a3b8] hover:text-[#7f1d1d] transition-colors scale-110 hover:scale-125 duration-300'><Github size={24} /></a>
+                                    <a href="https://wa.me/237676573436" className='text-[#94a3b8] hover:text-[#7f1d1d] transition-colors scale-110 hover:scale-125 duration-300'><PhoneCall size={24} /></a>
+                                </div>
+
+                                <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
+                                    <a href="#contact" className="px-10 py-4 bg-[#7f1d1d] text-[#f8fafc] font-black uppercase tracking-widest text-sm hover:bg-[#991b1b] transition-all duration-300 transform hover:-translate-y-1 shadow-[0_0_20px_rgba(127,29,29,0.3)]">
+                                        Initialize Contact
+                                    </a>
+                                    <a href="#project" className="px-10 py-4 border-2 border-[#7f1d1d] text-[#f8fafc] font-black uppercase tracking-widest text-sm hover:bg-[#7f1d1d10] transition-all duration-300">
+                                        View Repositories
+                                    </a>
+                                </div>
                             </motion.div>
-                            
                         </div>
                     </div>
                 </div>
             </section>
-            
-            <Quotes/>
-            {/* Added py-16 for consistent section spacing */}
-            <div id="project" className='py-16'> 
-                <Carousel/>
-            </div>
-            {/* Added py-16 for consistent section spacing */}
-            <div id="skills" className='py-16'> 
-                <Logo/>
-            </div>
-            {/* Added py-16 for consistent section spacing */}
-            <div id="education" className='py-16'> 
-                <Education/>
-            </div>
-            {/* Added py-16 for consistent section spacing */}
-            <div id="contact" className='py-16'> 
-                <Contact/>
-            </div>
-            <Footer />
 
-        </div> // Replaced fragment with div
+            <div className="border-y border-[#7f1d1d20]">
+                <Quotes />
+            </div>
+
+            <section id="project" className='py-24 bg-[#01040f]'>
+                <div className="container mx-auto px-4 sm:px-8 mb-12">
+                    <h2 className="text-3xl font-black tracking-tight text-[#f8fafc] flex items-center gap-4">
+                        <span className="text-[#7f1d1d]">#</span> SELECTED_PROJECTS
+                        <div className="h-px flex-1 bg-[#7f1d1d20]"></div>
+                    </h2>
+                </div>
+                <Carousel />
+            </section>
+
+            <section id="skills" className='py-24'>
+                <div className="container mx-auto px-4 sm:px-8 mb-12">
+                    <h2 className="text-3xl font-black tracking-tight text-[#f8fafc] flex items-center gap-4">
+                        <span className="text-[#7f1d1d]">#</span> CORE_STACK
+                        <div className="h-px flex-1 bg-[#7f1d1d20]"></div>
+                    </h2>
+                </div>
+                <Logo />
+            </section>
+
+            <section id="education" className='py-24 bg-[#01040f]'>
+                <div className="container mx-auto px-4 sm:px-8 mb-12">
+                    <h2 className="text-3xl font-black tracking-tight text-[#f8fafc] flex items-center gap-4">
+                        <span className="text-[#7f1d1d]">#</span> CERTIFICATIONS
+                        <div className="h-px flex-1 bg-[#7f1d1d20]"></div>
+                    </h2>
+                </div>
+                <Education />
+            </section>
+
+            <section id="contact" className='py-24'>
+                <div className="container mx-auto px-4 sm:px-8 mb-12">
+                    <h2 className="text-3xl font-black tracking-tight text-[#f8fafc] flex items-center gap-4 text-center md:text-left">
+                        <span className="text-[#7f1d1d]">#</span> ESTABLISH_CONNECTION
+                        <div className="h-px flex-1 bg-[#7f1d1d20]"></div>
+                    </h2>
+                </div>
+                <Contact />
+            </section>
+
+            <Footer />
+        </div>
     )
 }
 
