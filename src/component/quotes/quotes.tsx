@@ -9,27 +9,27 @@ const quotesData = [
 
 function Quotes() {
     return (
-        <section id="quotes" className="py-12 bg-[#01040f]">
-            <div className="container mx-auto px-4 overflow-hidden">
+        <section id="quotes" className="py-16 bg-white/[0.01]">
+            <div className="container mx-auto px-6 overflow-hidden">
                 <style>{`
                     @keyframes slide-quotes {
                         0% { transform: translateX(0); }
                         100% { transform: translateX(-50%); }
                     }
                     .animate-quotes {
-                        animation: slide-quotes 40s linear infinite;
+                        animation: slide-quotes 60s linear infinite;
                     }
                 `}</style>
 
-                <div className="flex animate-quotes w-max gap-8">
+                <div className="flex animate-quotes w-max gap-10">
                     {[...quotesData, ...quotesData].map((quote, index) => (
-                        <div key={index} className="w-[400px] flex-shrink-0 bg-[#020617] border border-[#7f1d1d20] p-8 group hover:border-[#7f1d1d50] transition-colors relative">
-                            <span className="absolute top-4 right-6 text-[10px] font-mono text-[#7f1d1d] opacity-30">LOG_ENT_{index}</span>
-                            <p className="text-[#f8fafc] text-sm font-medium leading-relaxed italic mb-4">
+                        <div key={index} className="w-[450px] flex-shrink-0 glass border-white/5 p-10 group hover:border-brand-indigo/30 transition-all relative rounded-3xl">
+                            <span className="absolute top-6 right-8 text-[10px] font-mono text-brand-indigo opacity-30">TRACE_LOG_{index}</span>
+                            <p className="text-foreground/80 text-lg font-outfit leading-relaxed italic mb-6">
                                 "{quote.text}"
                             </p>
-                            <p className="text-[10px] font-black text-[#7f1d1d] uppercase tracking-widest">
-                                -- {quote.author}
+                            <p className="text-[10px] font-black text-brand-indigo uppercase tracking-[0.3em] font-mono">
+                                // SENDER: {quote.author}
                             </p>
                         </div>
                     ))}

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 // ====================================================================
 // 1. DATA STRUCTURE AND SAMPLE DATA
@@ -29,6 +30,32 @@ interface IProject {
 
 const PROJECTS_DATA: IProject[] = [
     {
+        id: "ici-004",
+        name: "Icilabouf Dashboard",
+        desc1: "Laravel-Powered Food Ecosystem",
+        desc2: "Advanced management system for culinary platforms.",
+        long_desc: "A robust backend system built with Laravel, featuring a comprehensive admin interface powered by Filament. Integrated Spatie for granular RBAC, Cloudinary for high-performance image handling, and optimized MySQL schemas for rapid data retrieval. The system serves as a central hub for managing food listings, orders, and user interactions with extreme efficiency.",
+        problems_faced: ["Complex user permissions", "Dynamic image scaling", "Reliable database migrations"],
+        solutions: ["Filament Admin panels", "Spatie permissions", "Cloudinary SDK integration"],
+        concepts_used: ["RBAC", "CMS Design", "Asset Management", "MVC"],
+        tools_used: ["Laravel", "Filament", "Cloudinary", "Spatie", "MySQL"],
+        link: "https://icilabouf.onrender.com",
+        images: [{ url: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1200", caption: "Icilabouf Hub" }]
+    },
+    {
+        id: "afriq-005",
+        name: "Afriqstyle Fashion",
+        desc1: "Next.js + Laravel E-commerce",
+        desc2: "Premium fashion marketplace with futuristic UI.",
+        long_desc: "A high-end fashion platform utilizing Next.js for a lightning-fast frontend experience and Laravel as a powerful API backend. Features immersive visual storytelling, seamless checkout flows, and specialized inventory management. Focused on delivering a high-quality, responsive interface for African fashion enthusiasts globally.",
+        problems_faced: ["High-resolution image performance", "Real-time inventory sync", "Responsive fashion layouts"],
+        solutions: ["Next.js Image optimization", "RESTful Laravel API", "Tailwind styling"],
+        concepts_used: ["Headless E-commerce", "SSR", "API Design", "UX Architecture"],
+        tools_used: ["Next.js", "Laravel", "Tailwind", "Radix UI", "PostgreSQL"],
+        link: "https://afriqstyle.vercel.app",
+        images: [{ url: "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&q=80&w=1200", caption: "Afriqstyle Experience" }]
+    },
+    {
         id: "doc-001",
         name: "Doqus 237 Portal",
         desc1: "Official Cameroon Documents Platform",
@@ -39,20 +66,7 @@ const PROJECTS_DATA: IProject[] = [
         concepts_used: ["SSR", "Indexing", "Geomapping", "PWA"],
         tools_used: ["Next.js", "Node.js", "MongoDB", "Tailwind"],
         link: "https://doqus237.vercel.app",
-        images: [{ url: "", caption: "System Dashboard" }]
-    },
-    {
-        id: "sfcc-002",
-        name: "Enterprise SFCC E-commerce",
-        desc1: "B2C Salesforce Implementation",
-        desc2: "Custom cartridge development and payment integration for international scale.",
-        long_desc: "Architected custom business logic within the Salesforce Commerce Cloud (SFCC) framework. Developed robust cartridges (SFRA) for multi-region checkout, inventory synchronization, and custom object attributes. Achieved 99.9% uptime during peak loads through rigorous load testing and cache layer tuning.",
-        problems_faced: ["Complex SFRA business logic", "PCI-DSS compliance", "Multi-region scaling"],
-        solutions: ["Custom Cartridges", "OCAPI integration", "SFRA architecture"],
-        concepts_used: ["B2C Architecture", "Cartridge Design", "E-commerce scaling"],
-        tools_used: ["SFCC", "SFRA", "ISML", "JavaScript"],
-        link: "#",
-        images: [{ url: "/img/sfcc1.png", caption: "Storefront Architecture" }]
+        images: [{ url: "https://images.unsplash.com/photo-1586769852836-bc069f19e1b6?auto=format&fit=crop&q=80&w=1200", caption: "System Dashboard" }]
     },
     {
         id: "2nshop-003",
@@ -65,7 +79,7 @@ const PROJECTS_DATA: IProject[] = [
         concepts_used: ["MVC", "RBAC", "DB Design", "RESTful API"],
         tools_used: ["Laravel", "PHP", "MySQL", "Git"],
         link: "https://shop.2ncorporate.com",
-        images: [{ url: "/img/shop2.png", caption: "Platform Backend" }]
+        images: [{ url: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&q=80&w=1200", caption: "Platform Backend" }]
     }
 ];
 
@@ -79,77 +93,93 @@ const App: React.FC = () => {
     const prevProject = () => setCurrentProjectIndex((prev) => (prev - 1 + totalProjects) % totalProjects);
 
     return (
-        <div className="container mx-auto">
-            <div className="bg-[#020617] border border-[#7f1d1d50] shadow-[0_0_30px_rgba(127,29,29,0.1)] rounded-sm overflow-hidden flex flex-col lg:flex-row min-h-[600px]">
+        <div className="container mx-auto px-6">
+            <div className="glass rounded-[2.5rem] overflow-hidden flex flex-col lg:flex-row min-h-[600px] border-white/10 shadow-2xl">
 
-                {/* Visual Section - Terminal Frame */}
-                <div className="lg:w-1/2 p-1 bg-[#01040f] flex flex-col">
-                    <div className="flex items-center gap-1.5 p-3 bg-[#020617] border-b border-[#7f1d1d20]">
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#7f1d1d]/40"></div>
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#7f1d1d]/20"></div>
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#7f1d1d]/10"></div>
-                        <span className="ml-2 text-[10px] font-bold text-[#7f1d1d] tracking-widest uppercase opacity-50">Visual_Buffer_0{currentProjectIndex + 1}</span>
-                    </div>
-                    <div className="flex-1 relative overflow-hidden group">
-                        <img
-                            src={currentProject.images[0].url}
-                            alt={currentProject.name}
-                            className="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#020617] to-transparent"></div>
-                        <div className="absolute bottom-6 left-6 right-6">
-                            <h3 className="text-2xl font-black text-[#f8fafc] mb-1">
-                                <a href={currentProject.link} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                                    {currentProject.name}
-                                </a>
-                            </h3>
-                            <p className="text-[#7f1d1d] text-xs font-bold tracking-widest uppercase">{currentProject.desc1}</p>
+                {/* Visual Section */}
+                <div className="lg:w-1/2 relative group overflow-hidden">
+                    <img
+                        src={currentProject.images[0].url || "/project-placeholder.jpg"}
+                        alt={currentProject.name}
+                        className="w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-1000 scale-105 group-hover:scale-100"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent"></div>
+
+                    <div className="absolute top-8 left-8">
+                        <div className="px-4 py-1 rounded-full glass border-white/10 text-[10px] font-black tracking-widest uppercase text-brand-indigo">
+                            Visual.Asset.0{currentProjectIndex + 1}
                         </div>
+                    </div>
+
+                    <div className="absolute bottom-12 left-12 right-12">
+                        <motion.div
+                            key={currentProject.id}
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.5 }}
+                        >
+                            <h3 className="text-4xl md:text-5xl font-black text-white mb-4 font-outfit">
+                                {currentProject.name}
+                            </h3>
+                            <div className="flex gap-3">
+                                <span className="text-brand-cyan text-xs font-bold tracking-widest uppercase px-3 py-1 glass rounded-full border-brand-cyan/20">
+                                    {currentProject.desc1}
+                                </span>
+                            </div>
+                        </motion.div>
                     </div>
                 </div>
 
-                {/* Data Section - Terminal View */}
-                <div className="lg:w-1/2 p-8 flex flex-col justify-between border-l border-[#7f1d1d20]">
-                    <div>
-                        <div className="flex items-center justify-between mb-8">
-                            <span className="text-[10px] font-bold text-[#7f1d1d] tracking-tighter uppercase opacity-50">Project_Context</span>
-                            <span className="text-[10px] text-[#94a3b8] font-mono">0x{currentProjectIndex + 1}A_INIT_PROC</span>
+                {/* Data Section */}
+                <div className="lg:w-1/2 p-8 md:p-16 flex flex-col justify-between bg-white/[0.02]">
+                    <div className="space-y-12">
+                        <div className="flex items-center justify-between">
+                            <span className="text-[10px] font-black text-foreground/40 uppercase tracking-[0.3em]">Project.Intelligence</span>
+                            <div className="flex gap-2">
+                                <span className="w-1.5 h-1.5 rounded-full bg-brand-indigo animate-ping"></span>
+                                <span className="text-[10px] text-brand-indigo font-mono">0x{currentProjectIndex + 1}A_STABLE</span>
+                            </div>
                         </div>
 
-                        <div className="space-y-6">
+                        <div className="space-y-8">
                             <div>
-                                <h4 className="text-[10px] font-bold text-[#7f1d1d] uppercase tracking-widest mb-2">/ Objective</h4>
-                                <p className="text-sm text-[#f8fafc] leading-relaxed font-medium pl-4 border-l border-[#7f1d1d50]">{currentProject.desc2}</p>
+                                <h4 className="text-[10px] font-black text-brand-indigo uppercase tracking-widest mb-4 opacity-70">/ THE_MISSION</h4>
+                                <p className="text-xl text-foreground/90 font-outfit leading-snug">{currentProject.desc2}</p>
                             </div>
 
-                            <div>
-                                <h4 className="text-[10px] font-bold text-[#7f1d1d] uppercase tracking-widest mb-2">/ Technical_Audit</h4>
-                                <div className={`text-xs text-[#94a3b8] leading-relaxed transition-all duration-500 overflow-hidden ${isExpanded ? 'max-h-[500px]' : 'max-h-20'}`}>
+                            <motion.div
+                                key={currentProject.id + "desc"}
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ delay: 0.2 }}
+                            >
+                                <h4 className="text-[10px] font-black text-brand-indigo uppercase tracking-widest mb-4 opacity-70">/ SYSTEM_SPECS</h4>
+                                <div className={`text-sm text-foreground/60 leading-relaxed font-light ${isExpanded ? '' : 'line-clamp-3'}`}>
                                     {currentProject.long_desc}
                                 </div>
                                 <button
                                     onClick={() => setIsExpanded(!isExpanded)}
-                                    className="mt-2 text-[10px] font-black text-[#7f1d1d] uppercase hover:underline"
+                                    className="mt-4 text-[10px] font-black text-brand-cyan uppercase tracking-tighter hover:text-brand-magenta transition-colors"
                                 >
-                                    {isExpanded ? '[ CLOSE_LOG ]' : '[ VIEW_FULL_LOG ]'}
+                                    {isExpanded ? '[ COLLAPSE_LOG ]' : '[ DECRYPT_PROTOCOL ]'}
                                 </button>
-                            </div>
+                            </motion.div>
 
-                            <div className="grid grid-cols-2 gap-8 pt-4">
+                            <div className="grid grid-cols-2 gap-12 border-t border-white/5 pt-8">
                                 <div>
-                                    <h4 className="text-[10px] font-bold text-[#7f1d1d] uppercase tracking-widest mb-3">/ Build_Stack</h4>
-                                    <div className="flex flex-wrap gap-2 text-[10px]">
+                                    <h4 className="text-[10px] font-black text-brand-indigo uppercase tracking-widest mb-4 opacity-70">/ TECHNOLOGY</h4>
+                                    <div className="flex flex-wrap gap-2">
                                         {currentProject.tools_used.map(t => (
-                                            <span key={t} className="px-2 py-0.5 border border-[#7f1d1d30] text-[#f8fafc]">{t}</span>
+                                            <span key={t} className="px-3 py-1 glass border-white/10 text-[10px] text-foreground/70 rounded-md">{t}</span>
                                         ))}
                                     </div>
                                 </div>
                                 <div>
-                                    <h4 className="text-[10px] font-bold text-[#7f1d1d] uppercase tracking-widest mb-3">/ Solved</h4>
-                                    <ul className="space-y-1">
+                                    <h4 className="text-[10px] font-black text-brand-indigo uppercase tracking-widest mb-4 opacity-70">/ INTEGRATIONS</h4>
+                                    <ul className="space-y-2">
                                         {currentProject.solutions.map(s => (
-                                            <li key={s} className="text-[10px] text-[#94a3b8] flex items-center gap-2">
-                                                <span className="text-[#7f1d1d]">+</span> {s}
+                                            <li key={s} className="text-[10px] text-foreground/50 flex items-center gap-3">
+                                                <div className="w-1 h-1 rounded-full bg-brand-magenta"></div> {s}
                                             </li>
                                         ))}
                                     </ul>
@@ -158,17 +188,29 @@ const App: React.FC = () => {
                         </div>
                     </div>
 
-                    <div className="mt-12 flex items-center justify-between border-t border-[#7f1d1d20] pt-6">
-                        <div className="flex gap-4">
-                            <button onClick={prevProject} className="p-2 border border-[#7f1d1d30] hover:bg-[#7f1d1d] hover:text-[#f8fafc] transition-colors">
-                                <ChevronLeft size={16} />
-                            </button>
-                            <button onClick={nextProject} className="p-2 border border-[#7f1d1d30] hover:bg-[#7f1d1d] hover:text-[#f8fafc] transition-colors">
-                                <ChevronRight size={16} />
-                            </button>
+                    <div className="mt-16 flex items-center justify-between border-t border-white/5 pt-10">
+                        <div className="flex gap-4 items-center">
+                            <div className="flex gap-2">
+                                <button onClick={prevProject} className="p-4 glass rounded-xl hover:bg-brand-indigo hover:text-white transition-all shadow-lg hover:shadow-brand-indigo/20">
+                                    <ChevronLeft size={20} />
+                                </button>
+                                <button onClick={nextProject} className="p-4 glass rounded-xl hover:bg-brand-indigo hover:text-white transition-all shadow-lg hover:shadow-brand-indigo/20">
+                                    <ChevronRight size={20} />
+                                </button>
+                            </div>
+                            {currentProject.link && currentProject.link !== "#" && (
+                                <a
+                                    href={currentProject.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="px-6 py-4 glass border-brand-indigo/30 text-brand-indigo font-black text-[10px] uppercase tracking-[0.3em] rounded-xl hover:bg-brand-indigo hover:text-white transition-all ml-2"
+                                >
+                                    View Live Uplink
+                                </a>
+                            )}
                         </div>
-                        <div className="text-[10px] font-mono text-[#7f1d1d] font-bold">
-                            IDX: <span className="text-[#f8fafc]">{currentProjectIndex + 1}</span> / {totalProjects}
+                        <div className="text-[10px] font-black font-mono text-foreground/30">
+                            NODE_IDX: <span className="text-brand-magenta font-black">{currentProjectIndex + 1}</span> / {totalProjects}
                         </div>
                     </div>
                 </div>
