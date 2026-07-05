@@ -31,7 +31,7 @@ interface IProject {
 const PROJECTS_DATA: IProject[] = [
     {
         id: "ici-004",
-        name: "Icilabouf Dashboard",
+        name: "plateau237 Dashboard",
         desc1: "Laravel-Powered Food Ecosystem",
         desc2: "Advanced management system for culinary platforms.",
         long_desc: "A robust backend system built with Laravel, featuring a comprehensive admin interface powered by Filament. Integrated Spatie for granular RBAC, Cloudinary for high-performance image handling, and optimized MySQL schemas for rapid data retrieval. The system serves as a central hub for managing food listings, orders, and user interactions with extreme efficiency.",
@@ -39,8 +39,8 @@ const PROJECTS_DATA: IProject[] = [
         solutions: ["Filament Admin panels", "Spatie permissions", "Cloudinary SDK integration"],
         concepts_used: ["RBAC", "CMS Design", "Asset Management", "MVC"],
         tools_used: ["Laravel", "Filament", "Cloudinary", "Spatie", "MySQL"],
-        link: "https://icilabouf.onrender.com",
-        images: [{ url: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1200", caption: "Icilabouf Hub" }]
+        link: "https://plateau237.onrender.com",
+        images: [{ url: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1200", caption: "plateau237 Hub" }]
     },
     {
         id: "afriq-005",

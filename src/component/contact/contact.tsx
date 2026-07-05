@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, Phone, Home, Loader2, Send } from 'lucide-react';
 
-const EMAILJS_SERVICE_ID = 'service_jprqha7';
+const EMAILJS_SERVICE_ID = 'service_pz5oaqt';
 const EMAILJS_TEMPLATE_ID = 'template_35i1dku';
 const EMAILJS_PUBLIC_KEY = 'MIMblU2W2C6VzUhD1';
 const EMAILJS_API_URL = 'https://api.emailjs.com/api/v1.0/email/send';
@@ -95,10 +95,15 @@ const App: React.FC = () => {
                 setFormData({ name: '', email: '', phone: '', message: '' });
                 setTimeout(() => setIsSubmitted(false), 5000);
             } else {
-                throw new Error(`TRANSMISSION_ERROR: ${response.status}`);
+                const errorText = await response.text();
+                throw new Error(`TRANSMISSION_ERROR: ${errorText}`);
             }
         } catch (err) {
-            setError('LINK_FAILURE: Uplink encounterd an error.');
+            if (err instanceof Error) {
+                setError(err.message);
+            } else {
+                setError('LINK_FAILURE: Uplink encounterd an error.');
+            }
         } finally {
             setIsLoading(false);
         }
